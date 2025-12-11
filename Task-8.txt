@@ -11,7 +11,7 @@ int main() {
         sleep(2);
         printf("Child completed!\n");
     } else {
-        wait(NULL); // Parent waits
+        wait(NULL);
         printf("Parent: Child finished, parent exiting.\n");
     }
 
@@ -30,7 +30,7 @@ int main() {
         printf("Child: PID = %d (will exit and become zombie)\n", getpid());
     } else {
         printf("Parent: PID = %d\n", getpid());
-        sleep(10); // Parent sleeps → child becomes zombie
+        sleep(10);
     }
 
     return 0;
@@ -49,7 +49,6 @@ int main() {
         printf("Child (orphan): My PID = %d, new parent = %d\n", getpid(), getppid());
     } else {
         printf("Parent exits immediately. PID = %d\n", getpid());
-        // Parent exits → child becomes orphan and adopted by init (PID 1)
     }
 
     return 0;
@@ -67,7 +66,7 @@ int main() {
 
         if (pid == 0) {
             printf("Child %d: PID = %d\n", i + 1, getpid());
-            return 0; // Important: Prevent child from creating further processes
+            return 0;
         }
     }
     return 0;
