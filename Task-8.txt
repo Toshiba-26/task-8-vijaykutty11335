@@ -1,0 +1,85 @@
+Parent waits until the child completes
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        printf("Child: PID = %d\n", getpid());
+        sleep(2);
+        printf("Child completed!\n");
+    } else {
+        wait(NULL); // Parent waits
+        printf("Parent: Child finished, parent exiting.\n");
+    }
+
+    return 0;
+}
+
+
+Zombie process
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        printf("Child: PID = %d (will exit and become zombie)\n", getpid());
+    } else {
+        printf("Parent: PID = %d\n", getpid());
+        sleep(10); // Parent sleeps → child becomes zombie
+    }
+
+    return 0;
+}
+
+
+Orphan process
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        sleep(5);
+        printf("Child (orphan): My PID = %d, new parent = %d\n", getpid(), getppid());
+    } else {
+        printf("Parent exits immediately. PID = %d\n", getpid());
+        // Parent exits → child becomes orphan and adopted by init (PID 1)
+    }
+
+    return 0;
+}
+
+Create N child processes
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    int N = 5;
+
+    for (int i = 0; i < N; i++) {
+        pid_t pid = fork();
+
+        if (pid == 0) {
+            printf("Child %d: PID = %d\n", i + 1, getpid());
+            return 0; // Important: Prevent child from creating further processes
+        }
+    }
+    return 0;
+}
+
+
+Basic Linux process management commands
+ps          - List processes
+ps -ef      - Show all processes in detail
+ps aux      - Show processes with CPU & memory usage
+ps PID      - Show details of a specific PID
+top         - Real-time process monitoring
+htop        - Advanced top (if installed)
+kill PID    - Kill process
+kill -9 PID - Force kill process
